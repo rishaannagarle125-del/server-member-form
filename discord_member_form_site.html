@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Server Member Info</title>
+<style>
+body{
+  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(135deg,#5865F2,#8ea1ff);
+  margin:0;
+  padding:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+}
+
+.card{
+  background:white;
+  padding:30px;
+  border-radius:20px;
+  width:90%;
+  max-width:600px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+h1{
+  text-align:center;
+}
+
+label{
+  font-weight:bold;
+  display:block;
+  margin-top:15px;
+}
+
+input, select, textarea{
+  width:100%;
+  padding:10px;
+  border-radius:10px;
+  border:1px solid #ccc;
+  margin-top:5px;
+  font-size:14px;
+}
+
+.checkbox-group{
+  margin-top:10px;
+}
+
+.checkbox-group label{
+  font-weight:normal;
+  display:block;
+}
+
+button{
+  margin-top:20px;
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:12px;
+  background:#5865F2;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  transition:0.2s;
+}
+
+button:hover{
+  transform:scale(1.03);
+  background:#4752c4;
+}
+
+.success{
+  display:none;
+  text-align:center;
+  padding:20px;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+<h1>🎮 Server Member Sheet</h1>
+<p style="text-align:center">Fill this out so everyone can get to know you!</p>
+
+<form id="memberForm">
+
+<label>Name</label>
+<input type="text" required>
+
+<label>Username</label>
+<input type="text" required>
+
+<label>Roblox Username</label>
+<input type="text" required>
+
+<label>Timezone</label>
+<input type="text" placeholder="Example: EST / GMT / PST">
+
+<label>Country / Region (Optional)</label>
+<input type="text">
+
+<label>How long have you been playing Roblox?</label>
+<input type="text">
+
+<label>Favorite Roblox games</label>
+<textarea rows="2" placeholder="List a few"></textarea>
+
+<label>Favorite type of Roblox games</label>
+<div class="checkbox-group">
+<label><input type="checkbox"> Roleplay</label>
+<label><input type="checkbox"> Obby / Parkour</label>
+<label><input type="checkbox"> Horror</label>
+<label><input type="checkbox"> Fighting / PvP</label>
+<label><input type="checkbox"> Tycoon</label>
+<label><input type="checkbox"> Simulator</label>
+<label><input type="checkbox"> Other</label>
+</div>
+
+<label>Skill level</label>
+<select>
+<option>Beginner</option>
+<option>Casual Player</option>
+<option>Experienced</option>
+<option>Roblox Veteran</option>
+</select>
+
+<button type="submit">Submit</button>
+
+</form>
+
+<div class="success" id="successMessage">
+<h2>✅ Submitted!</h2>
+<p>Thanks for filling out the member sheet!</p>
+</div>
+
+</div>
+
+<script>
+const form = document.getElementById("memberForm");
+const success = document.getElementById("successMessage");
+
+form.addEventListener("submit", function(e){
+  e.preventDefault();
+  form.style.display="none";
+  success.style.display="block";
+});
+</script>
+
+</body>
+</html>
